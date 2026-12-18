@@ -1,7 +1,7 @@
 import sqlite3
 import time
 
-conn = sqlite3.connect("test.db")
+conn = sqlite3.connect("films-fake-data.db")
 cur = conn.cursor()
 cur.execute("DROP TABLE IF EXISTS films")
 cur.execute("""

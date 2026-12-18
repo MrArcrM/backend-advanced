@@ -2,7 +2,7 @@
 
 import sqlite3
 
-conn = sqlite3.connect("test.db")   
+conn = sqlite3.connect("films-fake-data.db")   
 cur = conn.cursor()   
 
 # 1. Order By 按字段排序

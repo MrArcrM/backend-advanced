@@ -64,5 +64,5 @@ def analyze(req: AnalyzeRequest):
 
 @app.get("/api/history")
 def history():
-    return get_history(2)
+    return get_history(10)
 
