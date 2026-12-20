@@ -10,6 +10,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - name: 取出这次提交的代码
         uses: actions/checkout@v6
@@ -19,7 +22,7 @@ jobs:
       - name: 准备 Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '24'
+          node-version: '26'
 
       - name: 安装前端依赖
         run: npm ci
@@ -28,7 +31,6 @@ jobs:
         env:
           NEXT_PUBLIC_API_BASE_URL: ""
         run: |
-          cd frontend
           npm run build
           test -s out/index.html
           test -s out/text-lab.html
